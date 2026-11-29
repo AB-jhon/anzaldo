@@ -51,7 +51,7 @@ const comprimirImagen = (file) => {
   });
 };
 
-export default function CargaEvidencias({ onfotosChange, fotosIniciales = [] }) {
+export default function CargaEvidencias({ onFotosChange, fotosIniciales = [] }) {
   // Estado local autónomo para las fotos
   const [fotos, setFotos] = useState(fotosIniciales)
   const [procesando, setProcesando] = useState(false)
@@ -62,8 +62,8 @@ export default function CargaEvidencias({ onfotosChange, fotosIniciales = [] }) 
 
   // Notificar al padre cada vez que cambien las fotos
   useEffect(() => {
-    if (onfotosChange) {
-      onfotosChange(fotos)
+    if (onFotosChange) {
+      onFotosChange(fotos)
     }
   }, [fotos])
 
