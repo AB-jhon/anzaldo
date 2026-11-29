@@ -35,6 +35,10 @@ const comprimirImagen = (file) => {
         // Convertir a Blob/File con calidad comprimida (0.7 = 70% de calidad visual óptima)
         canvas.toBlob(
           (blob) => {
+            if (!blob) {
+              reject(new Error('No se pudo generar el archivo comprimido desde canvas.'))
+              return
+            }
             const compressedFile = new File([blob], file.name, {
               type: 'image/jpeg',
               lastModified: Date.now(),
