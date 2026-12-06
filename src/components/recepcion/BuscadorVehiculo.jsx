@@ -104,6 +104,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
 
     if (!nuevoVehiculo.vin_serie.trim() && !nuevoVehiculo.placas.trim()) {
       alert('Debes ingresar al menos el VIN (Serie) o la Placa del vehículo.')
+      return
     }
 
     try {
@@ -273,7 +274,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Nombre completo o Empresa"
                 value={nuevoCliente.nombre_empresa_o_cliente}
                 onChange={(e) => setNuevoCliente({ ...nuevoCliente, nombre_empresa_o_cliente: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -283,7 +284,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Ej. 5512345678"
                 value={nuevoCliente.telefono_whatsapp}
                 onChange={(e) => setNuevoCliente({ ...nuevoCliente, telefono_whatsapp: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -293,7 +294,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="cliente@correo.com"
                 value={nuevoCliente.correo}
                 onChange={(e) => setNuevoCliente({ ...nuevoCliente, correo: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -307,7 +308,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="VIN123456789"
                 value={nuevoVehiculo.vin_serie}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, vin_serie: e.target.value.toUpperCase() })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs uppercase"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs uppercase text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -317,7 +318,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="ABC-123"
                 value={nuevoVehiculo.placas}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, placas: e.target.value.toUpperCase() })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs uppercase"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs uppercase text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -327,7 +328,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Ej. Nissan"
                 value={nuevoVehiculo.marca}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, marca: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -337,7 +338,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Ej. Sedan / SUV"
                 value={nuevoVehiculo.tipo}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, tipo: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -347,7 +348,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Ej. Versa 2020"
                 value={nuevoVehiculo.modelo}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, modelo: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
             <div>
@@ -357,7 +358,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
                 placeholder="Ej. ECO-01"
                 value={nuevoVehiculo.num_economico}
                 onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, num_economico: e.target.value })}
-                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400"
               />
             </div>
           </div>
