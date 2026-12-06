@@ -15,7 +15,7 @@ export default function BuscadorVehiculo({ vehiculoSeleccionado, onVehiculoSelec
     correo: ''
   })
 
-  const [nuevoVehiculo, setnuevoVehiculo] = useState ({
+  const [nuevoVehiculo, setNuevoVehiculo] = useState ({
     vin_serie: '',
     placas: '',
     marca: '',
