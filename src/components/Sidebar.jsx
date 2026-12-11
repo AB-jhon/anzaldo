@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Car, FileText, Plus, Users, Menu, X, LogOut, User } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 
-export default function Sidebar() {
+export default function Sidebar({
+  vistaActiva = 'nueva-orden',
+  onCambiarVista = () => {},
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [userEmail, setUserEmail] = useState('');
 
@@ -20,6 +23,17 @@ export default function Sidebar() {
   const handleCerrarSesion = async () => {
     await supabase.auth.signOut();
   };
+
+  const irAVista = (e, vista) => {
+    e.preventDefault();
+    onCambiarVista(vista);
+    setIsOpen(false);
+  };
+
+  const claseEnlace = (vista) =>
+    vistaActiva === vista
+      ? 'flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#a61c30] text-white font-bold shadow-md'
+      : 'flex items-center space-x-3 px-3 py-2.5 rounded text-slate-200 hover:bg-white/10 transition';
 
   return (
     <>
@@ -59,17 +73,33 @@ export default function Sidebar() {
             />
           </div>
 
-          <nav className="space-y-1.5 text-sm font-medium" onClick={() => setIsOpen(false)}>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2.5 rounded text-slate-200 hover:bg-white/10 transition">
+          <nav className="space-y-1.5 text-sm font-medium">
+            <a
+              href="#vehiculos"
+              onClick={(e) => irAVista(e, 'vehiculos')}
+              className={claseEnlace('vehiculos')}
+            >
               <Car size={18} /><span>Vehículos y Flotillas</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2.5 rounded text-slate-200 hover:bg-white/10 transition">
+            <a
+              href="#ordenes"
+              onClick={(e) => irAVista(e, 'ordenes')}
+              className={claseEnlace('ordenes')}
+            >
               <FileText size={18} /><span>Órdenes de Servicio</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-[#a61c30] text-white font-bold shadow-md">
+            <a
+              href="#nueva-orden"
+              onClick={(e) => irAVista(e, 'nueva-orden')}
+              className={claseEnlace('nueva-orden')}
+            >
               <Plus size={18} /><span>Nueva Orden</span>
             </a>
-            <a href="#" className="flex items-center space-x-3 px-3 py-2.5 rounded text-slate-200 hover:bg-white/10 transition">
+            <a
+              href="#clientes"
+              onClick={(e) => irAVista(e, 'clientes')}
+              className={claseEnlace('clientes')}
+            >
               <Users size={18} /><span>Clientes</span>
             </a>
           </nav>

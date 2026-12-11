@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { supabase } from './lib/supabaseClient';
 import Login from './components/Login';
 import RecepcionVehiculo from './pages/RecepcionVehiculo';
+import OrdenesServicio from './pages/OrdenesServicio';
 
 export default function App() {
   const [session, setSession] = useState(null);
   const [perfil, setPerfil] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [errorAcceso, setErrorAcceso] = useState(null);
+  const [vistaActiva, setVistaActiva] = useState('nueva-orden');
 
   useEffect(() => {
     // Revisar si ya hay una sesión activa al cargar o refrescar
@@ -91,7 +93,21 @@ export default function App() {
 
   return (
     <div className="App min-h-screen bg-slate-950 text-white">
-      <RecepcionVehiculo perfil={perfil} onLogout={handleLogout} />
+      {vistaActiva === 'ordenes' ? (
+        <OrdenesServicio
+          perfil={perfil}
+          onLogout={handleLogout}
+          vistaActiva={vistaActiva}
+          onCambiarVista={setVistaActiva}
+        />
+      ) : (
+        <RecepcionVehiculo
+          perfil={perfil}
+          onLogout={handleLogout}
+          vistaActiva={vistaActiva}
+          onCambiarVista={setVistaActiva}
+        />
+      )}
     </div>
   );
 }

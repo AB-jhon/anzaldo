@@ -12,7 +12,10 @@ import TablaConceptos from '../components/recepcion/TablaConceptos'
 // Importación del servicio externo de órdenes
 import { guardarOrdenCompleta } from '../services/ordenesService'
 
-export default function RecepcionVehiculo() {
+export default function RecepcionVehiculo({
+  vistaActiva = 'nueva-orden',
+  onCambiarVista = () => {},
+}) {
   const [cargando, setCargando] = useState(false)
 
   // 1. Vehículo y Cliente seleccionado
@@ -70,7 +73,7 @@ export default function RecepcionVehiculo() {
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-[#F4F6F8]">
       {/* 1. Menú Lateral con la sesión y botón de salida integrados */}
-      <Sidebar />
+      <Sidebar vistaActiva={vistaActiva} onCambiarVista={onCambiarVista} />
 
       {/* 2. Área de Trabajo Principal */}
       <main className="flex-1 p-4 md:p-8 space-y-6 overflow-y-auto w-full">

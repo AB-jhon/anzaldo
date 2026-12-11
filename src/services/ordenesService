@@ -89,3 +89,63 @@ export async function guardarOrdenCompleta(vehiculoSeleccionado, datosIngreso, d
 
   return idOrdenGenerado
 }
+
+// Obtener todas las órdenes de servicio con sus datos relacionados
+export async function obtenerOrdenes() {
+  // Consultar cabecera de órdenes junto con vehículo, cliente, conceptos y fotos
+  const { data, error } = await supabase
+    .from('ordenes_servicio')
+    .select(`
+      *,
+      vehiculos (
+        vin_serie,
+        placas,
+        marca,
+        tipo,
+        modelo,
+        num_economico
+      ),
+      clientes (
+        id_cliente,
+        nombre_empresa_o_cliente,
+        tipo_cliente,
+        telefono_whatsapp,
+        correo
+      ),
+      detalle_orden_precios (
+        id_detalle,
+        descripcion_item,
+        cantidad,
+        precio_cobrado,
+        subtotal
+      ),
+      evidencias_orden (
+        id,
+        url_foto,
+        etiqueta,
+        tipo_evidencia,
+        descripcion,
+        creado_en
+      )
+    `)
+    .order('id_orden', { ascending: false })
+
+  if (error) throw error
+
+  return data || []
+}
+
+// Actualizar el estatus de una orden específica en la base de datos
+export async function actualizarEstatusOrden(idOrden, nuevoEstatus) {
+  // Ejecutar actualización filtrando por el id_orden de la orden
+  const { data, error } = await supabase
+    .from('ordenes_servicio')
+    .update({ estatus_orden: nuevoEstatus })
+    .eq('id_orden', idOrden)
+    .select()
+    .single()
+
+  if (error) throw error
+
+  return data
+}
