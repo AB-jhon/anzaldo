@@ -3,6 +3,8 @@ import { supabase } from './lib/supabaseClient';
 import Login from './components/Login';
 import RecepcionVehiculo from './pages/RecepcionVehiculo';
 import OrdenesServicio from './pages/OrdenesServicio';
+import VehiculosFlotillas from './pages/VehiculosFlotillas';
+import Clientes from './pages/Clientes';
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -100,7 +102,21 @@ export default function App() {
           vistaActiva={vistaActiva}
           onCambiarVista={setVistaActiva}
         />
-      ) : (
+      ) : vistaActiva === 'vehiculos' ? (
+        <VehiculosFlotillas
+          perfil={perfil}
+          onLogout={handleLogout}
+          vistaActiva={vistaActiva}
+          onCambiarVista={setVistaActiva}
+        />
+      )  : vistaActiva === 'clientes' ? (
+        <Clientes
+          perfil={perfil}
+          onLogout={handleLogout}
+          vistaActiva={vistaActiva}
+          onCambiarVista={setVistaActiva}
+        />  
+     ) :(
         <RecepcionVehiculo
           perfil={perfil}
           onLogout={handleLogout}

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient'; 
-import { Wrench, Lock, Mail, AlertCircle, Loader2 } from 'lucide-react';
+import { Wrench, Lock, Mail, AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [mostrarPassword, setMostrarPassword] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -12,6 +13,7 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setMostrarPassword(false);
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -28,9 +30,8 @@ export default function Login() {
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
         <div className="flex flex-col items-center mb-8">
-         <h1 className="text-2xl font-bold text-white tracking-tight">Sistema Anzaldo</h1>
-         <p className="text-slate-400 text-sm mt-1">Gestión de Taller Automotriz</p>
-          
+          <h1 className="text-2xl font-bold text-white tracking-tight">Sistema Anzaldo</h1>
+          <p className="text-slate-400 text-sm mt-1">Gestión de Taller Automotriz</p>
         </div>
 
         {error && (
@@ -50,6 +51,7 @@ export default function Login() {
               <input
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="usuario@anzaldo.com"
@@ -65,13 +67,26 @@ export default function Login() {
             <div className="relative">
               <Lock className="w-5 h-5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
-                type="password"
+                type={mostrarPassword ? 'text' : 'password'}
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-11 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
               />
+              <button
+                type="button"
+                onClick={() => setMostrarPassword((prev) => !prev)}
+                aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              >
+                {mostrarPassword ? (
+                  <EyeOff className="w-5 h-5" />
+                ) : (
+                  <Eye className="w-5 h-5" />
+                )}
+              </button>
             </div>
           </div>
 

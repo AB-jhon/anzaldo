@@ -66,7 +66,7 @@ export default function OrdenesServicio({
       const data = await obtenerOrdenes()
       setOrdenes(Array.isArray(data) ? data : [])
     } catch (err) {
-      setError(err?.message || 'No se pudieron cargar las órdenes de servicio.')
+      setError(err?.message || "No se pudieron cargar las órdenes de servicio.")
     } finally {
       setCargando(false)
     }
